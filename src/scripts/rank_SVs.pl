@@ -10,6 +10,7 @@ use File::Path;
 use Cwd qw[abs_path getcwd];
 use List::Util qw[min max];
 use TdtConfig;
+use CiceroHomology;
 
 use CiceroUtil qw(exist_multiplename_checking exists_partners_checking);
 
@@ -17,7 +18,7 @@ use DelimitedFile;
 use File::Temp qw/ tempdir /;
 
 sub help {
-	print STDERR "Usage: $0 -o <output file> -i <annotated file> -genome <genome> -l <read length> [-mr <minimum ratio>]\n";
+	print STDERR "Usage: $0 -o <output file> -i <annotated file> -genome <genome> -l <read length> [-mr <minimum ratio>] [--homology-pairs pairs.tsv] [--common-mapping-counts counts.tsv] [--homology-gene-map ids.tsv]\n";
 	exit;
 }
 if (@ARGV == 0){
@@ -25,6 +26,7 @@ if (@ARGV == 0){
 }
 
 my ($annotated_file, $out_file);
+my ($homology_pairs, $common_mapping_counts, $homology_gene_map);
 my ($min_reads_cnt, $max_repeat_score, $min_ratio) = (2,0.7,0.01);
 my $read_len;
 my $genome;# = "GRCh37-lite";
@@ -34,6 +36,9 @@ my $optionOK = GetOptions(
 	'l|read_len=s'	=> \$read_len,
 	'mr|min_ratio=s'	=> \$min_ratio,
 	'genome=s'  => \$genome,
+	'homology-pairs=s' => \$homology_pairs,
+	'common-mapping-counts=s' => \$common_mapping_counts,
+	'homology-gene-map=s' => \$homology_gene_map,
 );
 
 die "Read length not specified" unless defined($read_len) && $read_len ne '';
@@ -55,6 +60,14 @@ if (&TdtConfig::findConfig("genome", $genome)){
 else{
 	croak("no config");
 }
+
+# Reference annotations may be configured per genome. Counts are sample-specific.
+$homology_pairs = $conf->{HOMOLOGY_PAIRS} unless defined $homology_pairs;
+$homology_gene_map = $conf->{HOMOLOGY_GENE_MAP} unless defined $homology_gene_map;
+my $homology = CiceroHomology->new(
+    pairs => $homology_pairs, common_mapping => $common_mapping_counts,
+    gene_map => $homology_gene_map,
+);
 
 $known_fusion_file = $conf->{KNOWN_FUSIONS} unless($known_fusion_file);
 die "KNOWN_FUSIONS not defined" unless defined($known_fusion_file) && $known_fusion_file ne '';
@@ -200,6 +213,7 @@ while (my $row = $df->get_hash()) {
 		type => $type,
 		sample => $sample,
 		frame => $inframe,
+		homology_annotations => $homology->annotate($row->{geneA}, $row->{geneB}),
 		sv_AA => $row->{sv_AA},
 		sv_desc => $row->{sv_desc},
 		sv_processing_exception => $row->{sv_processing_exception},
@@ -223,6 +237,7 @@ $out_header .="\tscore\trating\tmedal\tfunctional effect";
 $out_header = join("\t", $out_header, "frame", "sv_refseqA", "sv_refseqA_codon", "sv_refseqA_exon", "sv_refseqA_anchor_type", "sv_refseqA_coding_base_number", "sv_refseqA_last_coding_base_number", "sv_refseqA_AA_index", "sv_refseqA_contig_index");
 $out_header = join("\t", $out_header, "sv_refseqB", "sv_refseqB_codon", "sv_refseqB_exon", "sv_refseqB_anchor_type", "sv_refseqB_coding_base_number", "sv_refseqB_last_coding_base_number", "sv_refseqB_AA_index", "sv_refseqB_contig_index");
 $out_header = join("\t", $out_header, "sv_AA", "sv_desc", "sv_processing_exception", "sv_general_info", "sv_interstitial_AA","sv_frame_index");
+$out_header = join("\t", $out_header, $homology->columns()) if $homology->enabled();
 my $k=0;
 my @HQ_SVs;
 my %HQ_genes=();
@@ -301,6 +316,7 @@ foreach my $sv (@final_SVs){
 	$out_string = join("\t", $out_string, $bp2->{sv_refseq}, $bp2->{sv_refseq_codon},$bp2->{sv_refseq_exon},$bp2->{sv_refseq_anchor_type},
 			$bp2->{sv_refseq_coding_base_number},$bp2->{sv_refseq_last_coding_base_number}, $bp2->{sv_refseq_AA_index}, $bp2->{sv_refseq_contig_index});
 	$out_string = join("\t", $out_string, $sv->{sv_AA}, $sv->{sv_desc}, $sv->{sv_processing_exception}, $sv->{sv_general_info}, $sv->{sv_interstitial_AA}, $sv->{sv_frame_index});
+	$out_string = join("\t", $out_string, @{$sv->{homology_annotations}}) if $homology->enabled();
 	print $hFo "$out_string\n";
 }
 close($hFo);

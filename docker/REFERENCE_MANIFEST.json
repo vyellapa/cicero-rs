@@ -1,0 +1,106 @@
+{
+  "files": [
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/2BIT/GRCh38_no_alt.2bit",
+      "bytes": 774996214,
+      "sha256": "9dd8ac55fa1e57997038db8f305282c5ead01ea8d2916e825ced55423540e649"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/CICERO/GoldGene.lst",
+      "bytes": 1462,
+      "sha256": "f02022aeb8c90eb3a97aadf4be7e33a4d0864bb692100c3a27e3b526c5af4a41"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/CICERO/complex_regions.txt",
+      "bytes": 348,
+      "sha256": "503db17a25307bda574c0b4246c6f7cd30e504144c8422d882becd3b9ee5ddcb"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/CICERO/excluded.fusions.txt",
+      "bytes": 1136855,
+      "sha256": "8a1a837445058ce5d240ad01b479f99721d82b5d9a1b81ba2775927a84f4c1a9"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/CICERO/excluded.genes.txt",
+      "bytes": 1637,
+      "sha256": "a8b6cc9b99ba984722642ed65882a162e749336b7e7d80698640720d0c2fd377"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/CICERO/hg38.exclude",
+      "bytes": 1180,
+      "sha256": "e87d5079335110df9437ece0f9c0866175bf44b79f91cf6ab5fe9a1d4f7c75a0"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/CICERO/known_ITDs.txt",
+      "bytes": 326,
+      "sha256": "7b9acafa5db4221c7e56f028cb1a36472e90d220ba2e8ed91498d5d0552f9155"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/CICERO/known_breakpoints.txt",
+      "bytes": 4059,
+      "sha256": "60e8a33db95968a392bc3ad754d749a66925f880b2a93906d696878aa5e134a0"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/CICERO/known_fusions.txt",
+      "bytes": 22375,
+      "sha256": "f10743e0313e2a4e1dd6a47dea5094f3cc811451f0186e907126d3465b0861ca"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/CICERO/refgene2protein.tab",
+      "bytes": 34138019,
+      "sha256": "f2954e6fc44e89f41c925ab996263a601fbd68507b49a90992caf1c99806b8ba"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/CLINICAL/GoldGene.lst",
+      "bytes": 1462,
+      "sha256": "f02022aeb8c90eb3a97aadf4be7e33a4d0864bb692100c3a27e3b526c5af4a41"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/CLINICAL/MEDAL_CONFIG/GoldGene.lst",
+      "bytes": 1462,
+      "sha256": "f02022aeb8c90eb3a97aadf4be7e33a4d0864bb692100c3a27e3b526c5af4a41"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/FASTA/GRCh38_no_alt.dict",
+      "bytes": 29288,
+      "sha256": "210bc23b146e3180d08ce849ff1732db4e19964c2a8c2d64396567bf03f13a48"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/FASTA/GRCh38_no_alt.fa.dict",
+      "bytes": 29288,
+      "sha256": "210bc23b146e3180d08ce849ff1732db4e19964c2a8c2d64396567bf03f13a48"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/FASTA/GRCh38_no_alt.fa.fai",
+      "bytes": 7804,
+      "sha256": "502a1b8fb73ccd53285c28a0f12df90c818b4fe3de1e862ef47c593ef1a0a4b4"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/NCBI/RefSeq/gene_transcript_matrix.withNM.mod",
+      "bytes": 767792,
+      "sha256": "403336fbc8abf477e1eb8fa22b4b4bef8df8309a719cc9d8ab8e222795aff355"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/SUPPORT/chromosome_lengths.txt",
+      "bytes": 4500,
+      "sha256": "ce3546d7abaf464c1cf4fd2618d63443b161ea807b0fa0771e3fe6345a1a6803"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/mRNA/RefSeq/refFlat-sharp.txt",
+      "bytes": 16802729,
+      "sha256": "6a35d83b50146c73e2d5f742f8251b754008c03e36efcbc500029e9a1ce1bf05"
+    },
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/mRNA/RefSeq/refFlat.txt",
+      "bytes": 18397576,
+      "sha256": "513cb95157228dc6fb56c01e53f7f3a4f634dd5382a94b9fa039c255d75a925f"
+    }
+  ],
+  "omitted_genome_fasta": [
+    {
+      "path": "Homo_sapiens/GRCh38_no_alt/FASTA/GRCh38_no_alt.fa",
+      "bytes": 3144230986
+    }
+  ],
+  "total_resource_bytes": 846344376
+}

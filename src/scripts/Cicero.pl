@@ -166,8 +166,13 @@ $validator->remove_validator('strand_validator') if(!$paired);
 #setup output and working directory
 $out_dir = getcwd if(!$out_dir);
 mkdir $out_dir if(!-e $out_dir || ! -d $out_dir);
-my $tmp_dir = "$out_dir/tmp";
-mkdir $tmp_dir if(!-e $tmp_dir || ! -d $tmp_dir);
+my $tmp_dir;
+if ($ENV{CICERO_TMPDIR}) {
+    $tmp_dir = tempdir('cicero-assembly-XXXXXX', DIR => $ENV{CICERO_TMPDIR}, CLEANUP => $rmtmp);
+} else {
+    $tmp_dir = "$out_dir/tmp";
+    mkdir $tmp_dir if(!-e $tmp_dir || ! -d $tmp_dir);
+}
 
 my $sam_d = Bio::DB::Sam->new( -bam => $input_bam, -fasta => $ref_genome);
 my @seq_ids = $sam_d->seq_ids;

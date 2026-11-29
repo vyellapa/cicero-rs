@@ -1,0 +1,16 @@
+[package]
+name = "cicero-rust-scan"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "cicero_rust_scan"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "=0.27.2", features = ["extension-module", "abi3-py38"] }
+rust-htslib = { version = "=1.0.1", default-features = false }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

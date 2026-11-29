@@ -1,5 +1,4 @@
-site_name: "CICERO - St. Jude"
-repo_url: "https://github.com/stjude/CICERO"
+site_name: "CICERO CAP3"
 
 site_description: "CICERO (Clipped-reads Extended for RNA Optimization) is an assembly-based algorithm to detect diverse classes of driver gene fusions from RNA-seq."
 site_author: "St. Jude Cloud"

@@ -589,7 +589,7 @@ if ($?){
 	print STDERR "Error creating annotation directory: $err\n";
 	exit 4;
 }
-my $annotation_dir = tempdir(DIR => "$out_dir/tmp_anno");
+my $annotation_dir = tempdir(DIR => ($ENV{CICERO_TMPDIR} || "$out_dir/tmp_anno"));
 `mkdir -p $annotation_dir`;
 if ($?){
 	my $err = $!;

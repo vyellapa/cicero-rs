@@ -1,0 +1,16 @@
+.git
+.github
+**/__pycache__
+**/*.pyc
+**/*.so
+**/*.dylib
+src/rust/target
+src/rust/dist
+reference
+references
+results
+test/reference
+test/output
+test/hpc_env.sh
+.env*
+.DS_Store

@@ -5,3 +5,23 @@ test/data/input/SJBALL020016_C27.1.1/SJBALL020016_C27.1.1.bam
 gfServer.log
 src/perllib/DBTools.pm
 site/
+
+# Native scan build artifacts
+src/rust/target/
+src/rust/dist/
+__pycache__/
+
+# Local runs, environments and compiled extensions
+*.pyc
+*.so
+*.dylib
+.venv/
+.env
+.env.*
+.DS_Store
+results/
+references/
+test/reference/
+test/output/
+!test/data/output/
+test/results/

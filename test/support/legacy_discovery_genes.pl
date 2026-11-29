@@ -1,0 +1,15 @@
+use strict;
+use warnings;
+use JSON::PP;
+use GeneModel;
+my ($refflat, $source) = @ARGV;
+my $gm = GeneModel->new;
+$gm->from_file($refflat, 'REFFLAT');
+open my $file, '<', $source or die $!;
+my $text = do { local $/; <$file> };
+my ($fragment) = $text =~ /(my \$g1_chr = .*?)(?=my \$out_string =)/s;
+die 'Discovery gene-assignment boundary changed' unless defined $fragment;
+my $function = eval 'sub { my ($bp1,$bp2,$min_fusion_distance)=@_; my ($pos1,$pos2)=($bp1->{tpos},$bp2->{tpos}); my ($debug,$sc_cover)=(0,0); foreach my $once (1) {' . $fragment . ' return [$g1_chr,$g2_chr,$gene1,$gene2,$same_gene]; } return undef; }';
+die $@ if $@;
+my $input = decode_json(do { local $/; <STDIN> });
+print encode_json([map { $function->($_->[0], $_->[1], 100000) } @$input]);

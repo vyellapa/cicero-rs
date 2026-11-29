@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-29",
+  "docker_build_passed": true,
+  "shared_image": {
+    "image": "cicero:local",
+    "image_id": "sha256:a87480f261310e89db17b0089b4de67adf465711b1b48e22c87d5916b3810893",
+    "architecture": "amd64",
+    "resource_files": 19,
+    "reference_bytes": 846344376,
+    "genome_fasta_embedded": false,
+    "help_modes_passed": [
+      "cap3",
+      "hybrid"
+    ]
+  },
+  "regression": {
+    "tests": 64,
+    "failures": 0,
+    "skipped": 0
+  },
+  "bundled_positive_checks": {
+    "cap3": {
+      "passed": true,
+      "wall_seconds": 330.49681709194556,
+      "mode": "cap3",
+      "hybrid_test_threshold": null,
+      "production_hybrid_threshold": 300,
+      "known_fusion": [
+        {
+          "geneA": "TCF3",
+          "geneB": "PBX1",
+          "readsA": "62",
+          "readsB": "78",
+          "score": "5802.00",
+          "frame": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"
+        }
+      ],
+      "assembler_counts": {
+        "discovery": {
+          "cap3_calls": 11,
+          "gfclient_calls": 4,
+          "gfclient_cache_hits": 7
+        },
+        "annotation": {
+          "cap3_calls": 1,
+          "gfclient_calls": 1,
+          "gfclient_cache_hits": 1
+        }
+      }
+    },
+    "hybrid": {
+      "passed": true,
+      "wall_seconds": 326.6667945510708,
+      "mode": "hybrid",
+      "hybrid_test_threshold": 50,
+      "production_hybrid_threshold": 300,
+      "known_fusion": [
+        {
+          "geneA": "TCF3",
+          "geneB": "PBX1",
+          "readsA": "62",
+          "readsB": "77",
+          "score": "5742.00",
+          "frame": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"
+        }
+      ],
+      "assembler_counts": {
+        "discovery": {
+          "cap3_calls": 8,
+          "gfclient_calls": 4,
+          "gfclient_cache_hits": 7,
+          "fermi_calls": 3
+        },
+        "annotation": {
+          "fermi_calls": 1,
+          "gfclient_calls": 1,
+          "gfclient_cache_hits": 1
+        }
+      }
+    }
+  },
+  "resource_validation": {
+    "included_files": 19,
+    "bytes": 846344376,
+    "sha256_verified": true,
+    "genome_fasta_embedded": false
+  },
+  "rust_kernel_sha256": "b2a7e9f6934c3408b490e41a75484a8dcfb15d944f79a24f6d5fb5e4412ce0cf",
+  "notes": [
+    "The full positive checks mount only the genome FASTA, BAM inputs and output directory.",
+    "The hybrid positive uses threshold 50 to exercise fermi-lite on the small bundled fixture; production default remains 300.",
+    "The final image rebuild changes help text only; both assembler selections were rechecked on the final image."
+  ],
+  "ci_runtime_build_without_resources_verified_from": "cicero-cap3"
+}

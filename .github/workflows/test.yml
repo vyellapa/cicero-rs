@@ -1,0 +1,22 @@
+name: Build and test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Linux image
+        run: docker build --target runtime --platform linux/amd64 -t cicero-test .
+      - name: Check command defaults
+        run: docker run --rm cicero-test -h
+      - name: Run compatibility suite
+        run: |
+          docker run --rm --network none --entrypoint /bin/bash \
+            -v "$PWD:/work:ro" -w /work \
+            -e PYTHONPATH=/work/src/python:/opt/cicero/src/python \
+            cicero-test -c "python3 -B -m unittest discover -s test -p 'test_*.py' -v"
