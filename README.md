@@ -15,6 +15,34 @@ single-threaded fermi-lite. Empty fermi-lite output falls back to CAP3; failed
 or malformed assembler output stops the stage. `--assembler cap3` uses CAP3
 for every candidate in discovery and annotation.
 
+## Workflow
+
+This diagram describes the Python/Rust workflow in **CAP3 mode**. Discovery
+and annotation both assemble read bundles; annotation can reassemble a candidate
+before measuring its final read support.
+
+```mermaid
+flowchart TD
+    Input["Inputs<br/>Coordinate-sorted BAM and BAI<br/>Reference resources and external genome FASTA"]
+    Control["Python orchestration<br/>Shared CPU budget, caches and scratch"]
+    Scan["Scan: Rust and rust-htslib<br/>Collect soft clips, coverage and gene counts"]
+    Prepare["Prepare candidates: Python and Rust<br/>Cluster supported sites and create work chunks"]
+    Discovery["Parallel discovery<br/>Rust read extraction and CAP3 assembly<br/>BLAT maps assembled contigs"]
+    Merge["Merge discovery outputs<br/>Raw fusion and internal-event candidates"]
+    Annotation["Parallel annotation<br/>Reuse cached reads and coverage; CAP3 reassembly<br/>BLAT quantifies read support"]
+    Global["Merge annotation groups<br/>Sample-wide recurrence checks"]
+    Frame["Parallel frame checking: Python and Rust<br/>Transcript and CDS maps; cached sequences<br/>Exact anchors first, BLAT for unresolved alignments"]
+    Rank["Filter and rank: Python and Rust<br/>Indexed lookups and parallel scoring<br/>Global duplicate selection and stable ranking"]
+    Output["final_fusions.txt<br/>Breakpoints, read support, frame, score and rating"]
+
+    Input --> Control --> Scan --> Prepare --> Discovery
+    Discovery --> Merge --> Annotation --> Global --> Frame --> Rank --> Output
+```
+
+CAP3 is used for every assembly in this mode. Rust performs read processing,
+transcript calculations and indexed lookups; Python schedules workers and merges
+results. CAP3 and BLAT run as external executables within the CPU budget.
+
 ## Build the shared image
 
 Supply the downloaded CICERO reference root containing `Homo_sapiens/`:
