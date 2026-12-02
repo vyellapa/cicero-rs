@@ -1,4 +1,4 @@
-# CICERO CAP3
+# CICERO-RS
 
 A Python/Rust derivative of [St. Jude CICERO](https://github.com/stjude/CICERO).
 Python orchestrates every primary analysis stage; Rust handles read processing,

@@ -91,5 +91,5 @@
     "The hybrid positive uses threshold 50 to exercise fermi-lite on the small bundled fixture; production default remains 300.",
     "The final image rebuild changes help text only; both assembler selections were rechecked on the final image."
   ],
-  "ci_runtime_build_without_resources_verified_from": "cicero-cap3"
+  "ci_runtime_build_without_resources_verified_from": "cicero-rs"
 }

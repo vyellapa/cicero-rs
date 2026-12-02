@@ -19,3 +19,5 @@ Modified on 2026-11-29 from upstream commit
 - Inherited external deployment workflows are replaced with build/test CI.
 
 Legacy Perl utilities are retained. Upstream license and notices are unchanged.
+
+The CAP3-default repository was renamed `cicero-rs` on 2026-12-01.
